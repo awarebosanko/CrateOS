@@ -3,7 +3,7 @@ set -euo pipefail
 cd /home/serverman/CrateOS
 
 # Pull any web UI uploads (like assets/) first to avoid conflicts
-git pull --rebase origin main --quiet || true
+git pull --rebase --autostash origin main --quiet || true
 
 if [[ -n "$(git status --porcelain)" ]]; then
     CHANGED=$(git status --short | awk '{print $2}' | tr '\n' ' ' | sed 's/ $//')
