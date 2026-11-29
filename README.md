@@ -35,9 +35,14 @@ Ollama inference is isolated strictly to the **Tesla P40 (24 GB)** via permanent
 ## Hardware Architecture
 | Component | Specification | Assigned Workload |
 |---|---|---|
-| **Host OS** | Ubuntu 24.04 LTS | Docker Engine, NVIDIA Container Toolkit |
+| **Host OS** | Ubuntu 24.04.4 LTS | Docker Engine, NVIDIA Container Toolkit |
+| **CPU** | Intel Xeon E5-2697 v4 (18C / 36T @ 2.30 GHz) | Container orchestration, virtualization, background jobs |
+| **Motherboard** | ASUS X99-E | Above 4G Decoding enabled for 24 GB BAR addressing |
+| **Memory** | 48 GB DDR4 (46 GiB usable) | Docker stack & Linux page cache |
 | **GPU 0** | NVIDIA RTX 3070 (8 GB) | Hardware transcoding & auxiliary GPU tasks |
 | **GPU 1** | NVIDIA Tesla P40 (24 GB) | Dedicated local LLM inference (`crate-ollama`) |
+| **OS / AI Storage** | 1 TB Silicon Power SATA SSD (`sde`) | Ubuntu OS, Docker configs, low-latency LLM model storage |
+| **Bulk Storage** | 24 TB MergerFS Pool (3x 6 TB Seagate + 1x 8 TB HGST SAS) | Media archive, backups, cold storage |
 | **Networking** | Tailscale / WireGuard + Cloudflare Tunnel | Zero-trust remote access & encrypted ingress |
 
 ## Repository Structure

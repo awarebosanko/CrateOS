@@ -3,8 +3,12 @@
 Single source of truth for CrateOS hardware, GPU isolation, networking, AI stack, and automation scripts.
 
 ## 1. Host Hardware & Firmware
+- **CPU:** Intel Xeon E5-2697 v4 (18 cores / 36 threads @ 2.30 GHz)
+- **RAM:** 48 GB DDR4 (46 GiB usable)
 - **Motherboard:** ASUS X99-E
 - **Host OS:** Ubuntu 24.04.4 LTS
+- **OS / AI Drive:** 1 TB Silicon Power SATA SSD (`/dev/sde`)
+- **Bulk Storage:** 24 TB MergerFS pool (`/mnt/storage`) across 4x SAS HDDs (3x 6 TB Seagate + 1x 8 TB HGST)
 - **BIOS / Boot Configuration:**
   - `Above 4G Decoding`: Enabled (required for Tesla P40 24 GB BAR addressing)
   - `Restore AC Power Loss`: Power On (automatic recovery after outages)
