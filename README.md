@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/CrateOS%20Logo.png" alt="CrateOS Crest" width="220" />
+</p>
+
 # CrateOS — Self-Hosted Dual-GPU AI & Homelab Infrastructure
 
 Containerized Ubuntu 24.04 infrastructure engineered for local LLM inference, hardware-isolated GPU workloads, encrypted remote access, and autonomous system monitoring.
