@@ -42,3 +42,5 @@ git-sync.log
 monitoring/latest-telemetry.txt
 monitoring/latest-*.txt
 monitoring/morning-briefing-health.json
+monitoring/*.log
+monitoring/*.log
