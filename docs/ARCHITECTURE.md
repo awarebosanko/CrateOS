@@ -42,3 +42,12 @@ Workloads are strictly separated using immutable NVIDIA UUIDs in Docker Compose 
 - `scripts/git-sync.sh` — **Protocol Vault Manager**: 15-minute cron job that pulls remote changes (`--rebase`) and auto-commits/pushes tracked server updates
 - `crateos-ui/` & `dashboard/` — Custom Next.js telemetry and control interfaces
 - `assets/` — Custom 16-bit gothic pixel-art branding (CrateOS crest, Dumbledore avatar, service icons)
+
+## 6. Local AI Pipeline & Telemetry (Completed)
+- **Model Storage:** Migrated 53 GB of Ollama weights from the 24 TB MergerFS SAS pool to the 1 TB Silicon Power SATA SSD (`~/CrateOS/ai_models/ollama`, ~351 MB/s sequential read, <1 ms warm load in VRAM).
+- **Dumbledore Model Trio (Open WebUI):**
+  - `Dumbledore` (`qwen3:30b-a3b`) — Primary overseer and reasoning model.
+  - `Dumbledore Lite` (`gemma3:27b`) — Fast multimodal/vision variant.
+  - `Dumbledore Dev` (`qwen2.5-coder:32b`) — Dedicated coding and systems engineering variant.
+- **Telemetry (`scripts/crate-telemetry.sh`):** Runs via `crate-stats` alias and a 5-minute cron job writing read-only host snapshots (GPU thermals/VRAM, container states, RAM, storage) to `monitoring/latest-telemetry.txt` (gitignored).
+- **GitOps (`scripts/git-sync.sh`):** Protocol Vault Manager runs hourly via cron, on SSH logout (`~/.bash_logout`), and on demand via `vault-sync` with `--autostash`.

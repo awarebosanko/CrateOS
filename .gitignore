@@ -39,3 +39,4 @@ playlist_import.py
 process_spotify.py
 dashboard/app/qbit/route.ts
 git-sync.log
+monitoring/latest-telemetry.txt
