@@ -1,0 +1,40 @@
+.env
+.env
+config/*/logs/
+config/*/*.db*
+config/*/*.pid
+node_modules/
+aurral-config/
+*.csv
+Streaming_History_*.json
+config/
+immich/*/data/
+immich/postgres/
+data
+downloads
+brain/deps/
+docker-compose.yml.bak-*
+*.pyc
+__pycache__/
+
+# Auto-added safety ignores
+backups/
+*.bak
+*.bak-*
+ai_models/
+.env
+
+# Public-repo safety: keep private stacks & personal dumps local
+compose/local-private.yml
+*.csv
+*.txt
+*.log
+docker-compose.yml
+
+# Keep personal media scripts local
+cleanup_ytdlp.py
+extract_all_music.py
+lyrics_fetcher.py
+playlist_import.py
+process_spotify.py
+dashboard/app/qbit/route.ts
