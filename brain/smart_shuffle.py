@@ -1,13 +1,14 @@
-import os, time, requests, subprocess
 
 print("CrateOS Smart Shuffle Engine Online. (VERBOSE MODE)")
 
 # Using internal Docker network name instead of the 192.168 IP
 NAVIDROME_URL = "http://navidrome:4533/rest"
 USER = "ServerMan"
-PASS = "REDACTED_PASSWORD"
+PASS = os.environ.get("NAVIDROME_PASSWORD", "")
 LB_USER = "YOUR_LISTENBRAINZ_USERNAME"  # <-- CHANGE THIS
-LB_TOKEN = "YOUR_LISTENBRAINZ_TOKEN"    # <-- CHANGE THIS
+LB_TOKEN = os.environ.get("LB_TOKEN", "")
+if not LB_TOKEN:
+    raise SystemExit("LB_TOKEN env var not set")
 MUSIC_ROOT = "/music"
 
 def get_now_playing():
