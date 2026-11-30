@@ -1,0 +1,11 @@
+services:
+  sonarr:
+    dns: [1.1.1.1, 8.8.8.8]
+  radarr:
+    dns: [1.1.1.1, 8.8.8.8]
+  lidarr:
+    dns: [1.1.1.1, 8.8.8.8]
+  bazarr:
+    dns: [1.1.1.1, 8.8.8.8]
+  crate-flaresolverr:
+    dns: [1.1.1.1, 8.8.8.8]
