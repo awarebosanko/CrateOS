@@ -46,8 +46,9 @@ CrateOS is a self-hosted homelab, media ecosystem, and local AI server engineere
   - **Stack:** Ollama (`qwen3:30b-a3b` on Tesla P40) + Open-WebUI.
 
 - [-] **3.2 Daily Automation & Media Recommender**
-  - **Morning Briefing (`crate-morning-briefing.sh`):** Automated daily digest covering server telemetry, weather, schedule, and updates via cron / n8n / Home Assistant.
-  - **Personalized Recommendations:** Pipe Jellyfin `Ratings` and Navidrome listening data into Ollama for tailored watch/listen suggestions and tuned system prompts.
+### Morning Briefing & Recommendations Pipeline (Paused — v2 Baseline Ready)
+- **Done:** `crate-morning-briefing.sh` generates quick log output (`briefing.log`) and phone Markdown newsletter (`latest_newsletter.md`, `newsletters/YYYY-MM-DD.md`) via `qwen3:30b-a3b`; `jellyfin_recs.py` authenticates with `MediaBrowser` token header and pulls recommendations.
+- **Remaining:** Populate `scripts/daily_context.txt`, add live download/arr counts, and integrate Home Assistant notifications/voice.
 
 - [-] **3.3 Local Voice Assistant (Home Assistant Pipeline)**
   - **Stack:** Home Assistant Assist + `faster-whisper` (STT) + Ollama + reverse-engineered Echo Dot hardware.
