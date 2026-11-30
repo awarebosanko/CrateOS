@@ -53,8 +53,27 @@ Ollama inference is isolated strictly to the **Tesla P40 (24 GB)** via permanent
 - `assets/` — Custom 16-bit pixel-art branding and hardware preview photos
 - `crateos-ui/` & `dashboard/` — Custom Next.js web interfaces
 
+---
+
 ## Engineering Milestones
-- [x] **M1 — Base Infrastructure & Networking:** Ubuntu 24.04 host, Docker Compose stack, encrypted remote access, and automated backups.
-- [x] **M2 — Dual-GPU Isolation:** Permanent NVIDIA UUID pinning to split inference (Tesla P40) and transcoding (RTX 3070) across isolated containers.
-- [x] **M3 — Local LLM Deployment:** Deployed Ollama + Open WebUI on Tesla P40; benchmarked `qwen3:30b-a3b` at 66 tok/s with 100% VRAM offload.
-- [ ] **M4 — Autonomous Ops & Voice Pipeline:** SSD model migration, container/GPU telemetry tools, and Home Assistant voice assistant integration.
+
+| Phase | Milestone | Status |
+| :--- | :--- | :---: |
+| **Media & Vault** | Jellyfin, Seerr, *arr Stack, Gluetun, FlareSolverr & Immich | ✅ Complete |
+| **Storage & Backups** | NVMe Boot, 24 TB MergerFS Pool & Kopia Backups | ✅ Complete |
+| **Local AI Core** | Ollama (`qwen3:30b-a3b`) & Open-WebUI on Tesla P40 | ✅ Complete |
+| **Audio & Telemetry** | Navidrome/Lidarr Smart Shuffle, Homarr & Grafana | 🔄 In Progress |
+| **Access & Security** | Cloudflare Tunnels, Dallas VPS WireGuard Proxy & Authelia | 🔄 In Progress |
+| **Home Assistant Pipeline** | Morning Briefing, Echo Dot Voice (`faster-whisper`) & Conversational AI | 🔄 In Progress |
+| **Workstation & Study** | Engineering RAG Study Tool, DaVinci PostgreSQL & 10GbE Direct Link | 📅 Planned |
+
+<details>
+<summary><strong>Future Hardware Upgrades & R&amp;D</strong></summary>
+
+* **Storage & Hardware:** SnapRAID parity drive, motherboard/storage expansion, and GPU upgrades for larger local LLMs.
+* **Sandboxed AI Ops Agent:** Human-in-the-loop agent that tests scripts/compose changes in an isolated sandbox and requests approval before pushing to Git.
+* **Future Ideas:** Isolated cloud VPS T-Pot honeypot, custom quiet homelab rack, and standalone ROS 2/YOLOv8 UAV tracking.
+
+</details>
+
+*Full architecture breakdown and detailed checklist: **[ROADMAP.md](./ROADMAP.md)***
