@@ -89,3 +89,4 @@ CrateOS is a self-hosted homelab, media ecosystem, and local AI server engineere
 - **Custom Homelab Rack ("The Crate"):** Standard 19" short-depth rack or custom enclosure using quiet fans (Arctic/Noctua) and a single ESP32 or tablet status display.
 - **UAV Tracking & Trajectory Prediction (Standalone Repo):** ROS 2, Gazebo, YOLOv8 computer vision, and Kalman filter (`filterpy`) trajectory prediction—maintained as its own dedicated engineering repository.
 - **Multi-Modal Vision & ComfyUI:** Local vision models for CAD/breadboard inspection and ComfyUI for creative asset generation.
+- **Self-Hosted Game Servers (Back-Pocket Expansion):** Containerized or dedicated game server instances on `crateos` (expanding beyond your existing Minecraft server for multiplayer sessions with friends as needed), gated behind Tailscale or strict port/auth rules rather than exposed publicly.
