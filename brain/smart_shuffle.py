@@ -1,3 +1,4 @@
+import os
 
 print("CrateOS Smart Shuffle Engine Online. (VERBOSE MODE)")
 

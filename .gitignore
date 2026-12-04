@@ -44,3 +44,12 @@ monitoring/latest-*.txt
 monitoring/morning-briefing-health.json
 monitoring/*.log
 monitoring/*.log
+monitoring/
+
+# Personal newsletters, rec state & scripts with local API keys
+scripts/jellyfin_recs.py
+scripts/jellyfin_ratings_recs.py
+scripts/latest_newsletter.md
+scripts/newsletters/
+scripts/rec_history.json
+scripts/daily_context.txt

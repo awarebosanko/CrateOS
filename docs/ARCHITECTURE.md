@@ -51,3 +51,6 @@ Workloads are strictly separated using immutable NVIDIA UUIDs in Docker Compose 
   - `Dumbledore Dev` (`qwen2.5-coder:32b`) — Dedicated coding and systems engineering variant.
 - **Telemetry (`scripts/crate-telemetry.sh`):** Runs via `crate-stats` alias and a 5-minute cron job writing read-only host snapshots (GPU thermals/VRAM, container states, RAM, storage) to `monitoring/latest-telemetry.txt` (gitignored).
 - **GitOps (`scripts/git-sync.sh`):** Protocol Vault Manager runs hourly via cron, on SSH logout (`~/.bash_logout`), and on demand via `vault-sync` with `--autostash`.
+
+## 7. Automated Monitoring, Security & Power Management
+See [docs/AUTOMATION.md](AUTOMATION.md) for the full host cron pipeline (`crate-collect.sh`, `crate-storage-deep.sh`, `crate-sec-audit.sh`, `crate-power-mode.sh`, `crate-overseer.py`, `crate-advisor.py`), `config/crate.conf` layout, and read-only Open WebUI reporting boundary.
