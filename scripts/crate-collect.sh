@@ -9,6 +9,7 @@ CRATE="${CRATE_HOME:-/home/serverman/CrateOS}"
 MON="$CRATE/monitoring"; HIST="$MON/history"
 [ -f "$CRATE/config/crate.conf" ] && . "$CRATE/config/crate.conf"
 POOL="${POOL_MOUNT:-/mnt/storage}"
+IGNORE_STOPPED="${IGNORE_STOPPED:-}"
 mkdir -p "$HIST"
 have() { command -v "$1" >/dev/null 2>&1; }
 stamp() { date '+%Y-%m-%d %H:%M:%S %Z'; }
@@ -20,7 +21,7 @@ sample() {
   cpu=$(sensors 2>/dev/null | awk '/Package id 0/ {gsub(/[+°C]/,"",$4); print int($4); exit}')
   load1=$(cut -d' ' -f1 /proc/loadavg)
   drv=$(for h in /sys/class/hwmon/hwmon*; do
-    [ "$(cat "$h/name" 2>/dev/null)" = "drivetemp" ] || continue
+    case "$(cat "$h/name" 2>/dev/null)" in drivetemp|nvme) ;; *) continue ;; esac
     t=$(cat "$h/temp1_input" 2>/dev/null)
     [ -n "$t" ] && echo $((t / 1000))
   done | sort -n | tail -1)
@@ -49,11 +50,18 @@ stack() {
     nvidia-smi --query-gpu=index,name,temperature.gpu,utilization.gpu,memory.used,memory.total,power.draw,pstate --format=csv 2>&1
     echo; echo "== Containers (name | status | restarts) =="
     if have docker; then
+      PAUSED=$(grep -m1 '^stopped=' "$MON/power.state" 2>/dev/null | cut -d= -f2-)
       while read -r n; do
         line=$(docker inspect -f '{{.Name}} | {{.State.Status}}{{if .State.Health}} ({{.State.Health.Status}}){{end}} | restarts={{.RestartCount}} | started {{.State.StartedAt}}' "$n" 2>/dev/null | sed 's#^/##')
         echo "$line"
+        cname=${line%% |*}
         case "$line" in
           *"| restarting"*|*"(unhealthy)"*) echo "[FAIL] container unhealthy/restarting: $line"; F=$((F+1)) ;;
+          *"| exited"*|*"| dead"*|*"| created"*)
+            case " $PAUSED $IGNORE_STOPPED " in
+              *" $cname "*) ;;
+              *) echo "[WARN] container not running: $line"; W=$((W+1)) ;;
+            esac ;;
         esac
       done < <(docker ps -a --format '{{.Names}}' | sort)
       echo; echo "== Container CPU/MEM =="

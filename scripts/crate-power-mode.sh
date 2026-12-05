@@ -15,8 +15,8 @@ mkdir -p "$MON"
 
 NIGHT_START="${NIGHT_START:-0000}"
 NIGHT_END="${NIGHT_END:-0700}"
-PEAK_START="${PEAK_START:-1100}"
-PEAK_END="${PEAK_END:-1400}"
+PEAK_START="${PEAK_START-1100}"
+PEAK_END="${PEAK_END-1400}"
 PEAK_DAYS="${PEAK_DAYS:-1-5}"
 IDLE_LOAD_MAX="${IDLE_LOAD_MAX:-1.5}"
 GPU_BUSY_PCT="${GPU_BUSY_PCT:-15}"
@@ -46,7 +46,8 @@ in_peak() {
 }
 
 busy_reason() {
-  if [ -n "$(who 2>/dev/null)" ]; then echo "logged-in session ($(who | awk '{print $1}' | sort -u | tr '\n' ' '))"; return 0; fi
+  local sess; sess=$(who -u 2>/dev/null | awk '$5=="." || $5 ~ /^00:/ {print $1}' | sort -u | tr '\n' ' ')
+  if [ -n "${sess// /}" ]; then echo "active login session ($sess)"; return 0; fi
   local l; l=$(cut -d' ' -f1 /proc/loadavg)
   if awk -v l="$l" -v m="$IDLE_LOAD_MAX" 'BEGIN{exit !(l>m)}'; then echo "load $l > $IDLE_LOAD_MAX"; return 0; fi
   if have nvidia-smi; then

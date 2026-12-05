@@ -117,10 +117,14 @@ else warn "Gluetun container '$GLUETUN' not running or named differently"; fi
 
 echo -e "\n[DNS RESOLUTION]"
 for h in github.com "$DNS_CHECK_HOST"; do getent hosts "$h" >/dev/null && ok "resolves $h" || fail "DNS RESOLUTION FAILED for $h"; done
-echo "resolvers: $(grep -E '^nameserver' /etc/resolv.conf | awk '{print $2}' | tr '\n' ' ')"
+RESOLV="${RESOLV_FILE:-/etc/resolv.conf}"; [ -r "$RESOLV" ] || RESOLV=/run/systemd/resolve/resolv.conf
+NS_LIST=$(grep -E '^nameserver' "$RESOLV" 2>/dev/null | awk '{print $2}')
+[ -z "$NS_LIST" ] && have resolvectl && NS_LIST=$(resolvectl dns 2>/dev/null | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u)
+[ -z "$NS_LIST" ] && warn "could not determine DNS resolvers (no resolv.conf, resolvectl empty)"
+echo "resolvers: $(echo $NS_LIST)"
 have resolvectl && resolvectl status 2>/dev/null | grep -E 'Current DNS Server|DNS Servers' | head -4
 if [ -n "$EXPECT_DNS" ]; then
-  for s in $(grep -E '^nameserver' /etc/resolv.conf | awk '{print $2}'); do
+  for s in $NS_LIST; do
     echo " $EXPECT_DNS " | grep -q " $s " && ok "resolver $s is expected" || warn "unexpected resolver $s (possible DNS leak path)"; done
 fi
 dk ps --format '{{.Names}}' | grep -qi adguard && ok "AdGuard container running" || warn "no AdGuard container running"
