@@ -97,3 +97,51 @@ CrateOS/
 │   └── git-sync.sh             # Hourly automated GitOps sync
 ├── crateos_architecture_roadmap.md # Long-term infrastructure & R&D roadmap
 └── docker-compose.override.yml # Local service overrides
+
+<p align="center">
+  <img src="assets/Crate%20Jellyfin%20Logo.jpg" alt="CrateOS Logo" width="160" />
+</p>
+
+# CrateOS — Dual-GPU Local AI & Autonomous Homelab
+
+![Guard](https://github.com/awarebosanko/CrateOS/actions/workflows/guard.yml/badge.svg)
+![Host](https://img.shields.io/badge/Host-Ubuntu%2024.04%20LTS-E95420?logo=ubuntu&logoColor=white)
+![GPU](https://img.shields.io/badge/AI%20GPU-Tesla%20P40%2024GB-76B900?logo=nvidia&logoColor=white)
+![Media](https://img.shields.io/badge/Media%20GPU-RTX%203070%208GB-76B900?logo=nvidia&logoColor=white)
+![LLM](https://img.shields.io/badge/LLM-Dumbledore%2030.5B-111827)
+
+Self-hosted Ubuntu 24.04 infrastructure engineered for **hardware-isolated dual-GPU workloads**, **local LLM inference**, **zero-trust remote access**, and **12-job autonomous host operations** (telemetry, SMART diagnostics, daily security audits, activity-aware power management, and AI-assisted reviews).
+
+> **Docs:** [System Architecture](docs/ARCHITECTURE.md) · [Automation & Cron Pipeline](docs/AUTOMATION.md) · [Roadmap](crateos_architecture_roadmap.md)
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    subgraph Ingress["Remote Access & Ingress"]
+        CF["Cloudflare / Reverse Proxy"]
+        TS["Tailscale Zero-Trust Admin"]
+    end
+
+    subgraph Compute["CrateOS Host (Xeon E5-2697 v4 · 48GB DDR4)"]
+        direction TB
+        GPU1["Tesla P40 (24GB VRAM)<br/>Ollama: Dumbledore 30.5B"]
+        GPU0["RTX 3070 (8GB VRAM)<br/>Jellyfin NVENC Transcoding"]
+        OPS["12-Job Cron Suite<br/>Telemetry · Security · Power · SMART"]
+        OWUI["Open WebUI (Dumbledore)<br/>Read-Only /mnt/crateos"]
+    end
+
+    subgraph Storage["Storage & Downloads"]
+        VPN["Gluetun VPN Kill-Switch<br/>qBittorrent · Prowlarr"]
+        POOL["24 TB MergerFS Pool<br/>LSI SAS2308 HBA"]
+    end
+
+    CF --> GPU0
+    CF --> OWUI
+    TS --> Compute
+    OPS -- "Flat Reports & CSVs" --> OWUI
+    OWUI --> GPU1
+    VPN --> POOL
+    GPU0 --> POOL
